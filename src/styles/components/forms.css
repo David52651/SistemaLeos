@@ -210,9 +210,20 @@ textarea.form-control {
     .form-container {
         gap: var(--space-3);
     }
+
     .form-actions {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .rich-text-editor .ql-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem;
+    }
+
+    .rich-text-editor .ql-toolbar .ql-formats {
+        margin-right: .25rem;
     }
 }
 

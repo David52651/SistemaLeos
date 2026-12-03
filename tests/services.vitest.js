@@ -10,7 +10,10 @@ vi.mock("@/lib/supabase", () => ({
 }));
 
 import { getArticulos } from "@/modules/inventario/services/inventario.service";
-import { registrarMovimiento } from "@/modules/movimientos/services/movimientos.service";
+import {
+  obtenerArticulosActivos,
+  registrarMovimiento,
+} from "@/modules/movimientos/services/movimientos.service";
 import {
   crearAlquiler,
   devolverAlquiler,
@@ -37,6 +40,28 @@ describe("servicios de inventario y movimientos", () => {
     await expect(getArticulos()).resolves.toEqual([
       { ...articulos[0], imagen_url: "principal.jpg" },
     ]);
+  });
+
+  it("consulta imágenes mediante la relación y deriva la imagen del selector", async () => {
+    const articles = [{
+      id: "articulo-1",
+      imagenes_articulo: [
+        { url_imagen: "secundaria.jpg", principal: false },
+        { url_imagen: "principal.jpg", principal: true },
+      ],
+    }];
+    const order = vi.fn().mockResolvedValue({ data: articles, error: null });
+    const eq = vi.fn(() => ({ order }));
+    const select = vi.fn(() => ({ eq }));
+    from.mockReturnValue({ select });
+
+    await expect(obtenerArticulosActivos()).resolves.toEqual([
+      { ...articles[0], imagen_url: "principal.jpg" },
+    ]);
+
+    expect(select).toHaveBeenCalledWith(expect.stringContaining("imagenes_articulo"));
+    expect(select).not.toHaveBeenCalledWith(expect.stringContaining("imagen_url,"));
+    expect(eq).toHaveBeenCalledWith("activo", true);
   });
 
   it("registra movimientos mediante el RPC y mapea sus parámetros", async () => {

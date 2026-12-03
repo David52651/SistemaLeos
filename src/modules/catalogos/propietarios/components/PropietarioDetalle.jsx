@@ -1,4 +1,5 @@
 import CatalogoModal from "@/modules/inventario/components/CatalogoModal";
+import "@/styles/modules/usuarios.css";
 
 
 export default function PropietarioDetalle({ open, propietario, onClose }) {
@@ -26,7 +27,6 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
         headerBox: {
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "flex-start",
             gap: "1rem",
             paddingBottom: "1rem",
             borderBottom: "1px solid rgba(255,255,255,0.08)",
@@ -70,8 +70,6 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
         }),
 
         grid: {
-            display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
             gap: "1rem",
             marginBottom: "1.5rem",
         },
@@ -146,6 +144,7 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
             alignItems: "center",
             gap: "10px",
             padding: "6px 0",
+            minWidth: 0,
         },
 
         contactoIcon: {
@@ -174,10 +173,10 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
             onClose={onClose}
             size="lg"
         >
-            <div>
+            <div className="propietario-detalle">
 
                 {/* HEADER: Nombre + Estado */}
-                <div style={styles.headerBox}>
+                <div className="propietario-detalle-header" style={styles.headerBox}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                         <h2 style={styles.titulo}>{propietario.nombre}</h2>
                         {propietario.tipo && (
@@ -196,7 +195,7 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
                     <div style={styles.contactoBox}>
 
                         {propietario.telefono && (
-                            <div style={styles.contactoItem}>
+                            <div className="propietario-detalle-contact-item" style={styles.contactoItem}>
                                 <span style={styles.contactoIcon}>📞</span>
                                 <a
                                     href={`tel:${propietario.telefono}`}
@@ -208,7 +207,7 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
                         )}
 
                         {propietario.correo && (
-                            <div style={styles.contactoItem}>
+                            <div className="propietario-detalle-contact-item" style={styles.contactoItem}>
                                 <span style={styles.contactoIcon}>✉️</span>
                                 <a
                                     href={`mailto:${propietario.correo}`}
@@ -223,7 +222,7 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
                 )}
 
                 {/* GRID: Datos generales */}
-                <div style={styles.grid}>
+                <div className="propietario-detalle-grid" style={styles.grid}>
 
                     <div style={styles.item}>
                         <span style={styles.label}>Tipo</span>
@@ -253,7 +252,7 @@ export default function PropietarioDetalle({ open, propietario, onClose }) {
                 )}
 
                 {/* Footer con fechas */}
-                <div style={styles.footer}>
+                <div className="propietario-detalle-footer" style={styles.footer}>
                     <span>
                         Registrado: {formatearFecha(propietario.created_at)}
                     </span>

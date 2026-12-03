@@ -43,6 +43,7 @@ export function useMovimientos() {
         // Selector de artículos
         articulos: articulosQuery.data || [],
         isLoadingArticulos: articulosQuery.isLoading,
+        errorArticulos: articulosQuery.error,
         
         // Acción de registrar
         registrar: registrarMutation.mutateAsync,

@@ -1,0 +1,43 @@
+.propietario-detalle {
+    min-width: 0;
+}
+
+.propietario-detalle-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.propietario-detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.propietario-detalle-grid > * {
+    min-width: 0;
+}
+
+.propietario-detalle-contact-item > a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.propietario-detalle-footer {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .propietario-detalle-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .propietario-detalle-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .propietario-detalle-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

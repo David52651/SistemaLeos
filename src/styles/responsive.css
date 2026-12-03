@@ -522,20 +522,21 @@
 
 
     .btn {
+        width: auto;
+        max-width: 100%;
+        justify-content: center;
+    }
 
+    .btn-full,
+    .btn-group > .btn,
+    .form-actions > .btn,
+    .login-button {
+        width: 100%;
+    }
 
-        width:
-
-
-            100%;
-
-
-        justify-content:
-
-
-            center;
-
-
+    .table-actions .btn,
+    .navbar-user .btn {
+        width: auto;
     }
 
 
@@ -674,6 +675,12 @@
 
     }
 
+    .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
 
 
 
@@ -711,10 +718,6 @@
 
 
     }
-
-
-
-
 
     h2 {
 
@@ -937,6 +940,57 @@
 }
 
 
+
+/* Espaciado común y prevención de desbordamientos */
+.page-container,
+.page-content,
+.card,
+.table-responsive {
+    min-width: 0;
+}
+
+@media(max-width:767px) {
+    .page-container > .page-container {
+        padding: 0;
+    }
+
+    .page-container > .card + .card {
+        margin-top: var(--space-4);
+    }
+
+    .card-header {
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+}
+
+@media(max-width:600px) {
+    .table-actions {
+        justify-content: flex-start;
+        gap: .5rem;
+    }
+
+    .table-actions .btn {
+        min-width: 0;
+        min-height: 40px;
+        padding: .5rem .75rem;
+        white-space: normal;
+    }
+
+    .form-actions,
+    .confirm-actions,
+    .modal-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .form-actions > .btn,
+    .confirm-actions > .btn,
+    .modal-footer > .btn,
+    .modal-footer button {
+        width: 100%;
+    }
+}
 
 @media(max-width:767px){
 

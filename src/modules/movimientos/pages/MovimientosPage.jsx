@@ -11,7 +11,12 @@ import { useMovimientos } from "../hooks/useMovimientos";
 import { exportToCSV } from "@/utils/exportToCSV";
 
 export default function MovimientosPage() {
-  const { movimientos, isLoadingMovimientos, refetchMovimientos } =
+  const {
+    movimientos,
+    isLoadingMovimientos,
+    errorMovimientos,
+    refetchMovimientos,
+  } =
     useMovimientos();
 
   //ESTADOS PARA EL FILTRO
@@ -134,6 +139,12 @@ export default function MovimientosPage() {
 
       {/* Historial de movimientos */}
       <Card>
+        {errorMovimientos && (
+          <div className="alert alert-danger" role="alert">
+            No se pudo cargar el historial de movimientos:{" "}
+            {errorMovimientos.message}
+          </div>
+        )}
         <div
           style={{
             display: "flex",
@@ -224,7 +235,11 @@ export default function MovimientosPage() {
           columns={columnas}
           data={movimientosFiltrados}
           loading={isLoadingMovimientos}
-          emptyMessage="No se encontraron movimientos con esos filtros."
+          emptyMessage={
+            errorMovimientos
+              ? "No se pudo cargar el historial de movimientos."
+              : "No se encontraron movimientos con esos filtros."
+          }
         />
       </Card>
     </div>

@@ -134,18 +134,23 @@ export async function obtenerArticulosActivos() {
     const { data, error } = await supabase
         .from("articulos")
         .select(`
-            id, 
-            codigo, 
-            nombre, 
-            stock_actual, 
-            imagen_url,
-            tallas ( nombre )
-        `) // ⬅️ ESTO ES LO QUE FALTA
+            id,
+            codigo,
+            nombre,
+            stock_actual,
+            tallas ( nombre ),
+            imagenes_articulo ( url_imagen, principal )
+        `)
         .eq("activo", true)
         .order("nombre", { ascending: true });
 
     if (error) throw new Error(error.message);
-    return data;
+    return data.map((articulo) => ({
+        ...articulo,
+        imagen_url: articulo.imagenes_articulo?.find((imagen) => imagen.principal)?.url_imagen
+            || articulo.imagenes_articulo?.[0]?.url_imagen
+            || null,
+    }));
 }
 
 /* =====================================================

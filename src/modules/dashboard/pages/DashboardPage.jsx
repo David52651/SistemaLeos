@@ -8,6 +8,7 @@ import {
     AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     PieChart, Pie, Cell, Legend
 } from "recharts";
+import "@/styles/modules/dashboard.css";
 
 export default function DashboardPage() {
     const { 
@@ -29,13 +30,9 @@ export default function DashboardPage() {
     if (isLoading) return <p>Cargando dashboard...</p>;
 
     const cardStyle = {
-        padding: "1.5rem",
         borderRadius: "12px",
         background: "var(--bg-card)",
         border: "1px solid var(--border-color)",
-        display: "flex",
-        flexDirection: "column",
-        gap: "0.25rem",
         boxShadow: "var(--shadow-sm)"
     };
 
@@ -57,8 +54,8 @@ export default function DashboardPage() {
     ];
 
     return (
-        <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="dashboard-page">
+            <div className="dashboard-header">
                 <h1 style={{ margin: 0 }}>Dashboard</h1>
                 {hayRetrasos && (
                     <Badge variant="danger" style={{ fontSize: "1rem", padding: "8px 16px" }}>
@@ -68,10 +65,10 @@ export default function DashboardPage() {
             </div>
 
             {/* 1. MÉTRICAS PRINCIPALES */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1rem" }}>
-                <div style={cardStyle}>
+            <div className="dashboard-metrics-grid">
+                <div className="dashboard-metric" style={cardStyle}>
                     <span style={tituloMetrica}>Artículos Totales</span>
-                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+                    <div className="dashboard-metric-value-row">
                         <span style={valorMetrica}>{totalArticulos}</span>
                         <span style={subtextoMetrica}>
                             {stockTotalUnidades} unidades en stock
@@ -79,21 +76,24 @@ export default function DashboardPage() {
                     </div>
                 </div>
                 
-                <div style={cardStyle}>
+                <div className="dashboard-metric" style={cardStyle}>
                     <span style={tituloMetrica}>Alquileres Activos</span>
                     <span style={estilosValor(valorMetrica, "var(--color-primary)")}>{alquileresActivos}</span>
                 </div>
 
-                <div style={{ ...cardStyle, border: hayRetrasos ? "1px solid var(--danger)" : cardStyle.border }}>
+                <div
+                    className="dashboard-metric"
+                    style={{ ...cardStyle, border: hayRetrasos ? "1px solid var(--danger)" : cardStyle.border }}
+                >
                     <span style={tituloMetrica}>Alquileres Retrasados</span>
                     <span style={estilosValor(valorMetrica, hayRetrasos ? "var(--danger)" : "var(--text-primary)")}>
                         {alquileresRetrasados}
                     </span>
                 </div>
 
-                <div style={cardStyle}>
+                <div className="dashboard-metric" style={cardStyle}>
                     <span style={tituloMetrica}>Stock Perdido (Mes)</span>
-                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+                    <div className="dashboard-metric-value-row">
                         <span style={estilosValor(valorMetrica, "var(--color-warning)")}>{stockPerdidoMes}</span>
                         <span style={subtextoMetrica}>
                             unidades
@@ -103,12 +103,12 @@ export default function DashboardPage() {
             </div>
 
             {/* 2. GRÁFICOS */}
-            <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "1.5rem" }}>
+            <div className="dashboard-charts-grid">
                 
                 {/* Gráfico de Área */}
                 <Card>
                     <h3 style={{ marginTop: 0 }}>Tendencia de Alquileres (Últimos 6 meses)</h3>
-                    <div style={{ width: "100%", height: 300 }}>
+                    <div className="dashboard-chart">
                         <ResponsiveContainer>
                             {/* ⬅️ AGREGA key={theme} AQUÍ */}
                             <AreaChart key={theme} data={datosArea} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 {/* Gráfico de Torta */}
                 <Card>
                     <h3 style={{ marginTop: 0 }}>Estado del Inventario</h3>
-                    <div style={{ width: "100%", height: 300 }}>
+                    <div className="dashboard-chart">
                         <ResponsiveContainer>
                             {/* ⬅️ AGREGA key={theme} AQUÍ TAMBIÉN */}
                             <PieChart key={theme}>

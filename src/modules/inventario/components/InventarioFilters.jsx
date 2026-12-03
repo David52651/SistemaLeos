@@ -3,6 +3,7 @@ import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
 
 import { useCatalogosInventario } from "../hooks/useCatalogosInventario";
+import "@/styles/modules/inventario.css";
 
 
 export default function InventarioFilters({
@@ -20,7 +21,7 @@ export default function InventarioFilters({
     const { categorias, tallas, propietarios } = useCatalogosInventario();
 
     return (
-        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div className="inventario-filters">
 
             {/* Buscador */}
             <Input
@@ -31,14 +32,7 @@ export default function InventarioFilters({
             />
 
             {/* Filtros en una sola fila */}
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr 1fr auto",
-                    gap: "1rem",
-                    alignItems: "end",
-                }}
-            >
+            <div className="filters-grid">
                 <Select
                     label="Categoría"
                     value={filtroCategoria}

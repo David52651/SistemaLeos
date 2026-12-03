@@ -35,11 +35,17 @@ import { movimientoSchema } from "../schemas/movimientos.schema";
 import { useMovimientos } from "../hooks/useMovimientos";
 import { TIPOS_MOVIMIENTO } from "../constants/tiposMovimiento";
 import { modificarArticuloConMovimiento, registrarMovimientoCatalogo } from "../services/movimientos.service";
+import "@/styles/modules/movimientos.css";
 
 export default function MovimientoForm({ onSuccess }) {
   const { perfil } = useAuth();
   const queryClient = useQueryClient();
-  const { articulos, registrar, isRegistrando } = useMovimientos();
+  const {
+    articulos,
+    registrar,
+    isRegistrando,
+    errorArticulos,
+  } = useMovimientos();
   const { categorias, tallas, propietarios } = useCatalogosInventario();
 
   // Modales
@@ -371,12 +377,18 @@ export default function MovimientoForm({ onSuccess }) {
 
   return (
     <>
+      {errorArticulos && (
+        <div className="alert alert-danger" role="alert">
+          No se pudieron cargar los artículos para registrar movimientos:{" "}
+          {errorArticulos.message}
+        </div>
+      )}
       <form onSubmit={handleSubmit(onSubmit)} className="form-container">
         
         {/* FILA 1: Selector de Artículo doble (Prenda -> Talla) */}
-        <div style={{ display: "flex", gap: "1rem", alignItems: "flex-end", marginBottom: "1rem" }}>
+        <div className="movimiento-selector-row">
           
-          <div style={{ flex: 2 }}>
+          <div className="movimiento-modelo-field">
             <label className="form-label required">1. Buscar Prenda</label>
             <Select
               options={opcionesModelos}
@@ -400,7 +412,7 @@ export default function MovimientoForm({ onSuccess }) {
             />
           </div>
 
-          <div style={{ flex: 1 }}>
+          <div className="movimiento-talla-field">
             <label className="form-label required">2. Talla</label>
             <Select
               options={opcionesTallas}
@@ -427,6 +439,7 @@ export default function MovimientoForm({ onSuccess }) {
             type="button"
             variant="secondary"
             onClick={() => setModalNuevoArticulo(true)}
+            className="movimiento-nuevo-articulo"
             style={{ height: "42px", marginBottom: "12px" }}
           >
             + Nuevo artículo
@@ -456,7 +469,7 @@ export default function MovimientoForm({ onSuccess }) {
         )}
 
         {/* FILA 2: Tipo y Cantidad (en dos columnas) */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
+        <div className="movimiento-type-grid">
           <CustomSelect
             label="Tipo de Movimiento"
             required
@@ -487,14 +500,14 @@ export default function MovimientoForm({ onSuccess }) {
           <Card>
             <h3 style={{ marginTop: 0, marginBottom: "1rem" }}>Datos del artículo</h3>
             
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+            <div className="movimiento-edit-two-grid">
                 <Input label="Nombre del artículo" {...register("nombre")} error={errors.nombre?.message} required />
                 <Input label="Género" {...register("genero")} error={errors.genero?.message} />
             </div>
 
             <Input label="Descripción" as="textarea" {...register("descripcion")} style={{ marginBottom: "1rem" }} />
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
+            <div className="movimiento-edit-three-grid">
                 <CustomSelect label="Categoría" {...register("categoria_id")}>
                   <option value="">Seleccione</option>
                   {categorias.data?.map((c) => (

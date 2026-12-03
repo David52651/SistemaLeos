@@ -120,7 +120,7 @@ export default function ArticuloForm({
             <h3 style={{ marginTop: 0, marginBottom: "1.5rem" }}>Datos generales</h3>
 
             {/* FILA 1: Nombre y Género */}
-            <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "1.5rem", marginBottom: "1rem" }}>
+            <div className="articulo-form-grid articulo-form-grid-name">
                 <Input
                   label="Nombre del artículo"
                   placeholder="Ejemplo: Camisa Blanca"
@@ -168,7 +168,7 @@ export default function ArticuloForm({
             </div>
 
             {/* FILA 3: Categoría, Talla y Propietario + Botones al lado */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "1.5rem", marginBottom: "1.5rem" }}>
+            <div className="articulo-form-grid articulo-form-grid-catalogs">
                 
                 {/* Categoría */}
                 <div>
@@ -226,7 +226,7 @@ export default function ArticuloForm({
             </div>
 
             {/* FILA 5: Stock actual y Stock mínimo */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem", marginBottom: "1rem" }}>
+            <div className="articulo-form-grid articulo-form-grid-stock">
                 <Input
                   label="Stock actual"
                   type="number"
@@ -248,7 +248,7 @@ export default function ArticuloForm({
               style={{ marginBottom: "1.5rem" }}
             />
 
-            <div className="codigo-generado" style={{ 
+            <div className="codigo-generado articulo-form-code" style={{
                 background: "var(--bg-hover)", 
                 padding: "12px", 
                 borderRadius: "8px", 
