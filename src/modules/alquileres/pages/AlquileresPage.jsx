@@ -497,7 +497,7 @@ export default function AlquileresPage() {
                 }
               }}
             >
-              <option value="Conjunto">Conjunto</option>
+              <option value="Conjunto">Solo una persona</option>
               <option value="Paquete">Paquete</option>
             </CustomSelect>
 
