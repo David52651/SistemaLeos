@@ -14,6 +14,7 @@ import { useAuth } from "@/contexts/authHook";
 import { useAlquileres } from "../hooks/useAlquileres";
 import { useMovimientos } from "@/modules/movimientos/hooks/useMovimientos";
 import { exportToCSV } from "@/utils/exportToCSV";
+import "@/styles/modules/alquileres.css";
 
 export default function AlquileresPage() {
   const { perfil } = useAuth();
@@ -366,14 +367,7 @@ export default function AlquileresPage() {
   // ==========================================
   return (
     <div className="page-container">
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "1.5rem",
-        }}
-      >
+      <div className="alquileres-page-header">
         <h1 style={{ margin: 0 }}>Alquileres</h1>
         <Button variant="primary" onClick={() => setModalNuevoOpen(true)}>
           + Nuevo Alquiler
@@ -381,17 +375,8 @@ export default function AlquileresPage() {
       </div>
 
       <Card>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "1rem",
-            flexWrap: "wrap",
-            gap: "1rem",
-          }}
-        >
-          <div style={{ flex: 1, minWidth: "300px" }}>
+        <div className="alquileres-toolbar">
+          <div className="alquileres-search">
             <Input
               placeholder="🔍 Buscar por DNI, Nombre, Teléfono o Prenda..."
               value={busqueda}
@@ -429,16 +414,11 @@ export default function AlquileresPage() {
         {/* FORMULARIO CON NUEVO GRID */}
         <form
           onSubmit={handleSubmit}
+          className="alquiler-form"
           style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}
         >
           {/* Fila 1: 3 columnas */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr 1fr",
-              gap: "1.5rem",
-            }}
-          >
+          <div className="alquiler-client-grid">
             <Input
               label="Cliente / Agrupación"
               value={cliente}
@@ -465,13 +445,7 @@ export default function AlquileresPage() {
           </div>
 
           {/* Fila 2: Dirección(2), Tipo(1), Fecha(1) */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "2fr 1fr 1fr",
-              gap: "1.5rem",
-            }}
-          >
+          <div className="alquiler-details-grid">
             <Input
               label="Dirección"
               value={direccion}
@@ -511,14 +485,7 @@ export default function AlquileresPage() {
           </div>
 
           {/* Carrito */}
-          <div
-            style={{
-              background: "var(--bg-hover)",
-              padding: "1.5rem",
-              borderRadius: "8px",
-              border: "1px solid var(--border-color)",
-            }}
-          >
+          <div className="alquiler-cart">
             <h4
               style={{
                 marginTop: 0,
@@ -530,7 +497,7 @@ export default function AlquileresPage() {
             </h4>
 
             {/* Fila 3: Buscador Ancho Completo */}
-            <div style={{ marginBottom: "1.5rem" }}>
+            <div className="alquiler-model-search">
               <label className="form-label required">1. Buscar Prenda</label>
               <Select
                 options={opcionesModelos}
@@ -578,14 +545,8 @@ export default function AlquileresPage() {
             </div>
 
             {/* Fila 4: Talla, Cant, Nota, Botón */}
-            <div
-              style={{
-                display: "flex",
-                gap: "1.5rem",
-                alignItems: "flex-start",
-              }}
-            >
-              <div style={{ flex: 1.5 }}>
+            <div className="alquiler-form-row">
+              <div className="alquiler-size-field">
                 <label
                   className="form-label required"
                   style={{
@@ -644,7 +605,7 @@ export default function AlquileresPage() {
                 />
               </div>
 
-              <div style={{ width: "100px" }}>
+              <div className="alquiler-quantity-field">
                 <label
                   className="form-label"
                   style={{
@@ -665,7 +626,7 @@ export default function AlquileresPage() {
                 />
               </div>
 
-              <div style={{ flex: 1 }}>
+              <div className="alquiler-note-field">
                 <label
                   className="form-label"
                   style={{
@@ -685,7 +646,7 @@ export default function AlquileresPage() {
                 />
               </div>
 
-              <div style={{ paddingTop: "32px" }}>
+              <div className="alquiler-btn-container">
                 <Button
                   type="button"
                   variant="secondary"
@@ -699,7 +660,7 @@ export default function AlquileresPage() {
             </div>
 
             {/* Tabla del Carrito */}
-            <div style={{ marginTop: "1.5rem" }}>
+            <div className="alquiler-cart-table">
               {carrito.length > 0 ? (
                 <Table
                   columns={[
@@ -752,14 +713,7 @@ export default function AlquileresPage() {
             placeholder="Ej: Se lleva en una bolsa negra..."
           />
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "flex-end",
-              gap: "1rem",
-              marginTop: "1rem",
-            }}
-          >
+          <div className="alquiler-form-actions">
             <Button
               type="button"
               variant="secondary"
@@ -782,14 +736,8 @@ export default function AlquileresPage() {
         size="md"
       >
         {alquilerFactura && (
-          <div style={{ fontSize: "0.9rem" }}>
-            <div
-              style={{
-                marginBottom: "1rem",
-                paddingBottom: "1rem",
-                borderBottom: "1px solid var(--border-color)",
-              }}
-            >
+          <div className="alquiler-invoice">
+            <div className="alquiler-invoice-client">
               <p>
                 <strong>Cliente:</strong> {alquilerFactura.cliente_nombre}
               </p>
@@ -859,22 +807,13 @@ export default function AlquileresPage() {
         size="md"
       >
         {alquilerDevolucion && (
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-          >
+          <div className="alquiler-return">
             <p>
               Revisa el estado de cada prenda. Si está todo bien, puedes dejarlo
               en blanco.
             </p>
             {alquilerDevolucion.alquiler_detalles.map((detalle) => (
-              <div
-                key={detalle.id}
-                style={{
-                  background: "var(--bg-hover)",
-                  padding: "0.5rem",
-                  borderRadius: "6px",
-                }}
-              >
+              <div key={detalle.id} className="alquiler-return-item">
                 <p style={{ margin: 0, fontWeight: "bold" }}>
                   {detalle.cantidad}x {detalle.articulos?.nombre} (
                   {detalle.articulos?.tallas?.nombre})
@@ -917,13 +856,7 @@ export default function AlquileresPage() {
                 </Button>
               </div>
             ))}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                marginTop: "1rem",
-              }}
-            >
+            <div className="alquiler-return-actions">
               <Button variant="primary" onClick={confirmarDevolucion}>
                 Confirmar Devolución
               </Button>

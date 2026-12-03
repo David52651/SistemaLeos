@@ -16,20 +16,20 @@ export default function CatalogoModal({
 
   const contenido = (
     <div
-      className="modal-overlay"
+      className="catalogo-modal-overlay"
       role="dialog"
       aria-modal="true"
     >
-      <div className={`modal-container modal-${size}`}>
+      <div className={`catalogo-modal-container catalogo-modal-${size}`}>
 
-        <div className="modal-header">
+        <div className="catalogo-modal-header">
           <h3>{title}</h3>
           <Button variant="ghost" onClick={onClose}>
             ✖
           </Button>
         </div>
 
-        <div className="modal-body">
+        <div className="catalogo-modal-body">
           {children}
         </div>
 

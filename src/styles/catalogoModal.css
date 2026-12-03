@@ -1,366 +1,182 @@
-/* =====================================================
-   SISTEMA LEOS
-   Catalogo Modal System
-===================================================== */
-
-
-/* =====================================================
-   OVERLAY
-===================================================== */
-
-.modal-overlay {
-
+.catalogo-modal-overlay {
     position: fixed;
-
     inset: 0;
-
-    background: var(--modal-overlay);
-
-    display: flex;
-
-    align-items: flex-start;
-
-    justify-content: center;
-
     z-index: var(--z-modal);
-
-    padding: 1rem;
-    
-    overflow: hidden;
-
-}
-
-
-
-/* =====================================================
-   CONTENEDOR MODAL
-===================================================== */
-
-.modal-container {
-
-    background: var(--modal-bg);
-
-    color: var(--modal-text);
-
-    width: 600px;
-
-    max-width: 95%;
-
-    max-height: calc(100vh - 2rem);
-
     display: flex;
-
-    flex-direction: column;
-
-    overflow: hidden;
-
-    margin: auto;
-
-    border: 1px solid var(--border-color);
-
-    border-radius: var(--radius-lg);
-
-    box-shadow: var(--shadow-lg);
-
-    animation: modal-show .2s ease;
-
-}
-
-
-
-
-/* =====================================================
-   TAMAÑOS
-===================================================== */
-
-.modal-sm { max-width: 420px; }
-.modal-md { max-width: 600px; }
-.modal-lg { max-width: 850px; }
-.modal-xl { max-width: 1400px; width: 50%; }
-
-
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-
-.modal-header {
-
-
-    display: flex;
-
-
-    justify-content: space-between;
-
-
-    align-items: center;
-
-
-
-    padding: var(--space-6);             
-
-    padding-bottom: var(--space-4);     
-
-    border-bottom: 1px solid var(--border-color);   
-
-    flex-shrink: 0;                   
-
-
-    color:
-        var(--modal-text);
-
-
-
-}
-
-
-
-
-.modal-header h3 {
-
-
-    margin: 0;
-
-
-    font-size:
-        var(--font-size-lg);
-
-
-
-    font-weight:
-        var(--font-weight-semibold);
-
-
-
-}
-
-
-
-
-/* =====================================================
-   BOTON CERRAR
-===================================================== */
-
-
-.modal-header button {
-
-
-    border: none;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    font-size: 18px;
-
-    color:
-        var(--text-muted);
-
-
-
-    width: 36px;
-
-    height: 36px;
-
-
-
-    border-radius:
-        var(--radius-circle);
-
-
-
-    display: flex;
-
-    align-items: center;
-
+    align-items: flex-start;
     justify-content: center;
-
-
-
-    transition:
-
-        background var(--transition-fast),
-        color var(--transition-fast);
-
-
-
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    background: var(--modal-overlay);
 }
 
-
-
-
-
-.modal-header button:hover {
-
-
-    background:
-        var(--bg-hover);
-
-
-
-    color:
-        var(--danger);
-
-
-
+.catalogo-modal-container {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    width: min(600px, 100%);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    min-height: 0;
+    overflow: hidden;
+    margin: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--modal-bg);
+    color: var(--modal-text);
+    box-shadow: var(--shadow-lg);
+    animation: catalogo-modal-show .2s ease;
 }
 
-
-
-
-
-/* =====================================================
-   CUERPO
-===================================================== */
-
-
-.modal-body {
-
-
-    width: 100%;
-
-
-    padding: var(--space-6);
-
-
-    overflow-y: auto;                 
-
-
-    flex: 1;                           
-
-
-    min-height: 0;                       
-
-
-
+.catalogo-modal-sm {
+    width: min(420px, 100%);
 }
 
-
-.modal-body::-webkit-scrollbar {
-
-    width: 8px;
-
+.catalogo-modal-md {
+    width: min(600px, 100%);
 }
 
-
-.modal-body::-webkit-scrollbar-track {
-
-    background: transparent;
-
+.catalogo-modal-lg {
+    width: min(850px, 100%);
 }
 
-
-.modal-body::-webkit-scrollbar-thumb {
-
-    background: rgba(255, 255, 255, 0.15);
-
-    border-radius: 4px;
-
+.catalogo-modal-xl {
+    width: min(1300px, 100%);
 }
 
-
-.modal-body::-webkit-scrollbar-thumb:hover {
-
-    background: rgba(255, 255, 255, 0.3);
-
+.catalogo-modal-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--space-6) var(--space-6) var(--space-4);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--modal-text);
 }
 
-
-.modal-body .card,
-.modal-body .form-container .card {
-
-    background: transparent;
-
-    box-shadow: none;
-
-    border: none;
-
-    padding: 0;
-
+.catalogo-modal-header h3 {
+    min-width: 0;
     margin: 0;
-
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
 }
 
+.catalogo-modal-header button {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--radius-circle);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
 
+.catalogo-modal-header button:hover {
+    background: var(--bg-hover);
+    color: var(--danger);
+}
 
+.catalogo-modal-body {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-6);
+}
 
-/* =====================================================
-   ANIMACION
-===================================================== */
+.catalogo-modal-body::-webkit-scrollbar {
+    width: 8px;
+}
 
+.catalogo-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
 
-@keyframes modal-show {
+.catalogo-modal-body::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .15);
+}
 
+.catalogo-modal-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, .3);
+}
 
+.catalogo-modal-body .card,
+.catalogo-modal-body .form-container .card {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+@keyframes catalogo-modal-show {
     from {
-
-
         opacity: 0;
-
-        transform:
-            translateY(-10px);
-
-
-
+        transform: translateY(-10px);
     }
-
 
     to {
-
-
         opacity: 1;
-
-        transform:
-            translateY(0);
-
-
-
+        transform: translateY(0);
     }
-
-
 }
 
+@media (max-width: 900px) {
+    .catalogo-modal-overlay {
+        padding: .75rem;
+    }
 
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-
-@media(max-width: 600px) {
-
-
-    .modal-container {
-
-
+    .catalogo-modal-container,
+    .catalogo-modal-sm,
+    .catalogo-modal-md,
+    .catalogo-modal-lg,
+    .catalogo-modal-xl {
         width: 100%;
-
-
-        padding: 0; 
-
-
-        max-height: 95vh;             
-
-
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
     }
 
-
-    .modal-header {
-
-
-        padding: var(--space-4);          
-
+    .catalogo-modal-header {
+        padding: var(--space-4);
     }
 
+    .catalogo-modal-body {
+        padding: var(--space-4);
+    }
+}
 
-    .modal-body {
-
-
-        padding: var(--space-4);        
-
+@media (max-width: 600px) {
+    .catalogo-modal-overlay {
+        align-items: stretch;
+        padding: 0;
     }
 
+    .catalogo-modal-container,
+    .catalogo-modal-sm,
+    .catalogo-modal-md,
+    .catalogo-modal-lg,
+    .catalogo-modal-xl {
+        width: 100%;
+        max-height: 100vh;
+        max-height: 100dvh;
+        height: 100vh;
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
+    .catalogo-modal-header {
+        padding-top: max(var(--space-4), env(safe-area-inset-top, 0px));
+    }
 }
